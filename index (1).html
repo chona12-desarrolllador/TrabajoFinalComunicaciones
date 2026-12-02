@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunicación asertiva | Blog del equipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta: #1b2a49;
+    --papel: #f4f7fb;
+    --blanco: #ffffff;
+    --verde: #0e7c7b;
+    --amarillo: #f6c945;
+    --gris: #5b6578;
+    --linea: #d5dce8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+  h1, h2, h3, nav, .autor, .etiqueta {
+    font-family: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  }
+  a { color: var(--verde); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+  /* Menú */
+  header.menu {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--tinta);
+    padding: .75rem 1.25rem;
+    display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between;
+  }
+  header.menu strong { color: var(--blanco); font-family: "Bricolage Grotesque", sans-serif; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  nav a { color: #dbe4f5; text-decoration: none; font-size: .95rem; }
+  nav a:hover { color: var(--amarillo); }
+
+  /* Portada: un globo de diálogo */
+  .portada { padding: 4rem 1.25rem 3rem; max-width: 960px; margin: 0 auto; }
+  .globo {
+    background: var(--tinta); color: var(--blanco);
+    border-radius: 2rem 2rem 2rem .25rem;
+    padding: 2.5rem clamp(1.5rem, 5vw, 3.5rem);
+    position: relative;
+  }
+  .globo h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 6vw, 3.75rem);
+    line-height: 1.05; font-weight: 800; letter-spacing: -.02em;
+  }
+  .globo p { margin: 0; color: #cfd9ee; max-width: 52ch; }
+  .respuesta {
+    margin: 1rem 0 0 auto; width: fit-content; max-width: 90%;
+    background: var(--amarillo); color: var(--tinta);
+    border-radius: 1.5rem 1.5rem .25rem 1.5rem;
+    padding: .9rem 1.4rem;
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 700;
+  }
+
+  /* Entradas del blog */
+  main { max-width: 760px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  article {
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    border-radius: 1rem;
+    padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+    margin-top: 2rem;
+  }
+  article h2 { margin: .25rem 0 1rem; font-size: 1.9rem; line-height: 1.15; }
+  article h3 { margin: 1.5rem 0 .25rem; font-size: 1.15rem; }
+  .etiqueta { margin: 0; font-size: .9rem; color: var(--gris); }
+  ul { padding-left: 1.25rem; }
+  li { margin-bottom: .4rem; }
+
+  .pendiente {
+    background: #fff8dc; border-left: 4px solid var(--amarillo);
+    padding: .75rem 1rem; border-radius: 0 .5rem .5rem 0; font-style: italic;
+  }
+  .cita {
+    border-left: 4px solid var(--verde);
+    margin: 1rem 0; padding: .25rem 0 .25rem 1.25rem;
+    font-style: italic;
+  }
+
+  /* Integrantes */
+  .integrante { border-top: 1px solid var(--linea); padding-top: 2rem; margin-top: 2rem; }
+  .integrante:first-of-type { border-top: 0; padding-top: 0; margin-top: 1rem; }
+  .perfil { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+  .foto {
+    width: 96px; height: 96px; border-radius: 50%;
+    object-fit: cover; background: var(--linea);
+    display: grid; place-items: center;
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 2rem; color: var(--tinta);
+  }
+  .autor { margin: 0; font-size: 1.5rem; font-weight: 700; }
+  .evidencias { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: .75rem 0; }
+  .evidencias figure { margin: 0; }
+  .evidencias img { width: 100%; border-radius: .5rem; border: 1px solid var(--linea); background: var(--papel); }
+  .evidencias figcaption { font-size: .9rem; color: var(--gris); }
+  #tematica > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.5rem auto 0;
+    border: 1px solid var(--linea);
+    border-radius: .75rem;
+  }
+
+  footer { text-align: center; padding: 2rem 1rem; color: var(--gris); font-size: .95rem; }
+</style>
+</head>
+<body>
+
+<header class="menu">
+  <strong>Comunicación asertiva</strong>
+  <nav aria-label="Secciones">
+    <a href="#introduccion">Introducción</a>
+    <a href="#tematica">Temática</a>
+    <a href="#reto">Reto</a>
+    <a href="#integrantes">Integrantes</a>
+  </nav>
+</header>
+
+<!-- ============ PORTADA ============ -->
+<section class="portada">
+  <div class="globo">
+    <h1>Lo que aprendimos sobre comunicarnos bien</h1>
+    <p>Blog de nuestro equipo de Análisis y Desarrollo de Software: qué vimos en la formación, cómo lo vivimos y qué nos llevamos.</p>
+  </div>
+  <div class="respuesta">Programa: DESARROLLO DE SOFTWARE · Ficha: 3606077</div>
+</section>
+
+<main>
+
+<!-- ============ 1. INTRODUCCIÓN ============ -->
+<article id="introduccion">
+  <p class="etiqueta">Introducción</p>
+  <h2>¿Qué es la comunicación y por qué importa?</h2>
+  <p>En nuestras palabras la comunicación es el poceso donde las personas intercambian ideas, información, pensamientos, opiniones y sentimientos. Hay un emisor, un receptor y un mensaje a través de un medio. Hay diferentes tipos de medios en la comunicaión como el lenguaje oral, escrito, los gestos, las imágenes y las expresiones corporales.</p>
+  <p>Es importante porque gracias ella podemos expresar nuestras ideas, comprender a los demás y solucionar problemas.</p>
+</article>
+
+<!-- ============ 2. TEMÁTICA ============ -->
+<article id="tematica">
+  <p class="etiqueta">Temáticas vista en la formación</p>
+  <h2>Lo que trabajamos durante el trimestre</h2>
+  <h3>Comunicación Subjetiva y Objetiva</h3>
+  <p>Es subjetiva cuando se basa en opiniones, sentimientos y percepciones personales. Es objetiva cuando se fundamenta en hechos, datos y evidencias.</p>
+  <h3>Comunicación Asertiva</h3>
+  <p>Es una forma de comunicación que permite expresar ideas y sentimientos de manera clara, respetuosa y efectiva, sin violar los derechos de los demás.</p>
+  <h3>Comunicación Agresiva</h3>
+  <p>Es una forma de comunicación que implica imponer ideas o sentimientos sobre los demás, sin respetar sus derechos ni sus puntos de vista.</p>
+  <h3>Comunicación Pasiva</h3>
+  <p>Es una forma de comunicación donde la persona evita expresar sus ideas o sentimientos, cediendo a las demandas de los demás y no defendiendo sus propios derechos.</p>
+  <h3>Comunicación Pasivo-Agresiva</h3>
+  <p>Es una forma de comunicación donde la persona expresa indirectamente sus sentimientos o ideas, a menudo mediante comportamientos evasivos, sarcasmo o resistencia pasiva.</p>
+  <h3>Comunicación Agresiva-Pasiva</h3>
+  <p>Es una forma de comunicación donde la persona combina comportamientos agresivos y pasivos, alternando entre la imposición de sus ideas y la evasión de responsabilidades o confrontaciones.</p>
+  <h3>Comunicación No Verbal</h3>
+  <p>Es la forma de comunicación que se realiza sin palabras, utilizando gestos, expresiones faciales, posturas, movimientos corporales y otros elementos visuales o auditivos para transmitir mensajes.</p>
+  <img src="./imagenes/WhatsApp Image 2026-12-01 at 8.36.01 PM.jpeg" alt="Ilustraciones de diferentes estilos de comunicación">
+</article>
+
+<!-- ============ 3. RETO ============ -->
+<article id="reto">
+  <p class="etiqueta">Reflexión del reto</p>
+  <h2>Reto: tipos de comunicación</h2>
+  <h3>Aprender sobre los tipos de comunicación me permitió comprender la importancia de expresar nuestros sentimientos y pensamientos de manera adecuada. La comunicación agresiva y pasiva pueden generar problemas, mientras que la asertiva nos permite expresarnos con respeto y empatía, sin herir a los demás ni dejar de lado nuestros propios sentimientos. Por eso, es importante aprender a comunicarnos y escuchar a los demás.</h3>
+</article>
+
+<!-- ============ 4. INTEGRANTES ============ -->
+<article id="integrantes">
+  <p class="etiqueta">Integrantes</p>
+  <h2>Quiénes somos y qué aprendimos</h2>
+
+  <!-- ======= INTEGRANTE 1 ======= -->
+  <section class="integrante">
+    <div class="perfil">
+      <div class="foto" aria-hidden="true">N1</div>
+      <div>
+        <p class="autor">Emmanuel Gutierrez Chona</p>
+      </div>
+    </div>
+
+    <h3>Descripción</h3>
+    <p>Me considero una persona curiosa, tranquila, bromista y bastante espontánea. Me gusta aprender cosas nuevas, especialmente sobre tecnología y videojuegos, y suelo cuestionar las cosas antes de formar mi propia opinión. Soy alguien leal y afectuoso con las personas que quiero. Valoro mucho la confianza, el respeto y la comunicación. También tengo metas claras para mi futuro, como terminar mis estudios, crecer profesionalmente y conseguir estabilidad económica.</p>
+    <h3>Evidencias</h3>
+    <div class="evidencias">
+      <figure>
+        <a href="EvidenciasEmmanuel/2EV0%20_%20TALLER%20TIPOS%20DE%20COMUNICACI%C3%93N.docx" target="_blank" rel="noopener">2EV0 _ TALLER TIPOS DE COMUNICACIÓN.docx</a>
+      </figure>
+      <figure>
+        <a href="EvidenciasEmmanuel/LaSapaCaramelo.docx" target="_blank" rel="noopener">LaSapaCaramelo.docx</a>
+      </figure>
+      <figure>
+        <a href="EvidenciasEmmanuel/LENGUAJE.pdf" target="_blank" rel="noopener">LENGUAJE.pdf</a>
+      </figure>
+      <figure>
+        <a href="EvidenciasEmmanuel/Trabajo_comunicacion_no_verbal.docx" target="_blank" rel="noopener">Trabajo_comunicacion_no_verbal.docx</a>
+      </figure>
+    </div>
+
+    <h3>Reflexión personal</h3>
+    <p>La clase me permitió comprender la importancia de los diferentes tipos de comunicación y cómo influyen en nuestra relación con los demás. Aprendí que debemos expresarnos de manera asertiva, respetando las opiniones y sentimientos de otras personas para lograr una mejor convivencia y evitar malentendidos.</p>
+  </section>
+
+  <!-- ======= INTEGRANTE 2 ======= -->
+  <section class="integrante">
+    <div class="perfil">
+      <div class="foto" aria-hidden="true">N2</div>
+      <div>
+        <p class="autor">Vanessa Zafra Restrepo</p>
+      </div>
+    </div>
+
+    <h3>Descripción</h3>
+    <p>Me considero una persona responsable, inteligente y simpática, con muchos deseos de progresar en mi carrera y poder mejorar mi comunicación hacia una más asertiva.</p>
+
+    <h3>Evidencias</h3>
+    <div class="evidencias">
+      <figure>
+        <a href="EvidenciasVanessa/1%29CUENTO%20LA%20SAPA%20CARAMELO.jpg.pdf" target="_blank" rel="noopener">1) CUENTO LA SAPA CARAMELO.jpg.pdf</a>
+      </figure>
+      <figure>
+        <a href="EvidenciasVanessa/2%29TALLER%20DE%20COMUNICACIO%CC%81N%20ASERTIVA%28VZR%29.pdf" target="_blank" rel="noopener">2) TALLER DE COMUNICACIÓN ASERTIVA (VZR).pdf</a>
+      </figure>
+      <figure>
+        <a href="EvidenciasVanessa/3%29Banco%20de%20niebla.pdf" target="_blank" rel="noopener">3) Banco de niebla.pdf</a>
+      </figure>
+      <figure>
+        <a href="EvidenciasVanessa/4%29Taller_tarea_comunicaciones.pdf" target="_blank" rel="noopener">4) Taller_tarea_comunicaciones.pdf</a>
+      </figure>
+    </div>
+
+    <h3>Reflexión personal</h3>
+    <p>Me pareció una metodologia diferente, en la cuál se abordo la comunicación en todos sus temas, subtemas y matices. Fue interesante porque no sólo fue enseñando desde lo académico pero también incluyo situaciones cotidianas y experiencias de otros individuos, lo negativo fue abordado como heridas que no fueron sanadas por parte de los agresivos, los P/A y A/P. La instructora también recalco la importancia de la comunicación no verbal ya que comunica el 93% y la comunicación verbal cerca de un 7%.</p>
+  </section>
+
+  <!-- ======= INTEGRANTE 3 (pendiente) ======= -->
+  <section class="integrante">
+    <div class="perfil">
+      <div class="foto" aria-hidden="true">N3</div>
+      <div>
+        <p class="autor">[Nombre completo]</p>
+      </div>
+    </div>
+
+    <p class="pendiente">Este integrante se encuentra en recuperación. Su descripción, evidencias y reflexión se publicarán cuando pueda subirlas.</p>
+
+    <h3>Descripción</h3>
+    <p>Pendiente.</p>
+    <h3>Evidencias</h3>
+    <p>Pendiente.</p>
+    <h3>Reflexión personal</h3>
+    <p>Pendiente.</p>
+  </section>
+</article>
+
+</main>
+
+<footer>
+  Proyecto de formación · DESARROLLO DE SOFTWARE · 2026
+</footer>
+
+</body>
+</html>
